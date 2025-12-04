@@ -1,0 +1,165 @@
+/* Universal box-sizing for easier layout */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Remove default margin and padding */
+body, h1, h2, h3, h4, h5, h6, p, blockquote, pre, dl, dd, ol, ul, figure, figcaption, hr, fieldset, legend {
+  margin: 0;
+  padding: 0;
+}
+
+/* Remove default list styles */
+ol, ul {
+  list-style: none;
+}
+
+/* Inherit font styles for form elements */
+input, button, textarea, select {
+  font: inherit;
+}
+
+/* Remove default text decoration from links */
+a {
+  text-decoration: none;
+  color: inherit; /* Or a specific color */
+}
+
+/* Reset image display */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/*Burger*/
+
+.burger {
+  padding: 15px;
+  display: none;
+  cursor: pointer;
+  transition: opacity 0.15s linear;
+  background: transparent;
+  border: 0;
+  margin: 0;
+  overflow: visible;
+  font: inherit;
+  color: inherit;
+}
+
+.burger:hover {
+  opacity: 0.7;
+}
+
+.burgerBox {
+  width: 40px;
+  height: 24px;
+  position: relative;
+}
+
+.burgerInner {
+  display: block;
+  top: 50%;
+  margin-top: -2px;
+}
+
+.burgerInner,
+.burgerInner::before,
+.burgerInner::after {
+  width: 40px;
+  height: 4px;
+  background: #000;
+  border-radius: 4px;
+  position: absolute;
+  transition: transform 0.15s ease;
+}
+
+.burgerInner::before,
+.burgerInner::after {
+  content: "";
+  display: block;
+}
+
+.burgerInner::before {
+  top: -10px;
+}
+
+.burgerInner::after {
+  bottom: -10px;
+}
+
+
+.burgerSlider .burgerInner {
+  top: 10px;
+}
+
+.burgerSlider .burgerInner::before {
+  top: 10px;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.burgerSlider .burgerInner::after {
+  top: 20px;
+}
+
+.nav-menu.active{
+    display: inline-flex;
+    flex-direction: column;
+}
+
+.burgerSlider.active .burgerInner {
+  transform: translate3d(0, 10px, 0) rotate(45deg);
+}
+
+.burgerSlider.active .burgerInner::before {
+  transform: rotate(-45deg) translate3d(-5.714px, -6px, 0);
+  opacity: 0;
+}
+
+.burgerSlider.active .burgerInner::after {
+  transform: translate3d(0, -20px, 0) rotate(-90deg);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+.row{
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+}
+
+.nav-menu{
+    padding: 15px 0;
+    display: flex;  
+    gap: 20px;
+  
+}
+
+.f-size{
+    font-size: 2rem;
+    padding:15px 0;
+}
+
+@media screen and (max-width: 768px) {
+    .nav-menu{
+        display: none;
+    }
+    .burger {
+          display: inline-block;
+    }
+
+    .f-size{
+        font-size: 1.5rem;
+    }
+    
+}
+
+@media screen and (min-width: 769px) {
+    .nav-menu{
+        display: flex;
+         flex-direction: row; 
+    }
+   
+}
